@@ -10,5 +10,5 @@ export default defineConfig([
       "import/no-unresolved": ["error", { caseSensitive: true }],
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([".firebase/**", ".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);

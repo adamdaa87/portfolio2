@@ -94,7 +94,7 @@ export const Projects = [
     title: "Modern Nextjs Portfolio",
     text: "This is my Portfolio website, I built this web site using several techniques such as: React, NextJS, TypeScript, Tailwind, Framer-motion.",
     src: "/webportfolio.png",
-    url: "",
+    url: "https://github.com/adamdaa87/portfolio2",
   },
   {
     title: "Garage Stockholm Web application",
