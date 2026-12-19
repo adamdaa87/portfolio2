@@ -1,27 +1,21 @@
 "use client";
 import { NavLinks } from '@/constants';
 import Link from 'next/link';
-import { useParams, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
 import Transition from './Transition';
 
 const Navigation = () => {
-    const [isRouting, setisRouting] = useState(false);
     const path = usePathname()
-    const [prevPath, setPrevPath] = useState("/")
-    useEffect(() => {
-        if (prevPath !== path) {
-            setisRouting(true)
-        }
-    }, [path, prevPath])
+    const [prevPath, setPrevPath] = useState(path)
+    const isRouting = prevPath !== path
 
     useEffect(() => {
-        if (isRouting) {
-            setPrevPath(path);
-            const timout = setTimeout(() => { setisRouting(false) }, 1200)
-            return () => clearTimeout(timout)
-        }
-    }, [isRouting])
+        if (!isRouting) return
+
+        const timeout = setTimeout(() => setPrevPath(path), 1200)
+        return () => clearTimeout(timeout)
+    }, [isRouting, path])
 
     return (
         <div
